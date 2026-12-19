@@ -1,0 +1,80 @@
+/*
+ * stm32f103c8.ld
+ * Minimal bare-metal linker script for STM32F103C8T6 (Blue Pill)
+ *   - FLASH : 64 KB at 0x08000000
+ *   - SRAM  : 20 KB at 0x20000000
+ * Written from RM0008 memory map (no vendor boilerplate).
+ */
+
+ENTRY(Reset_Handler)
+
+MEMORY {
+
+FLASH (rx)  : ORIGIN = 0x08000000 , LENGTH = 64K
+RAM   (rwx) : ORIGIN = 0x20000000 , LENGTH = 20K 
+ 
+ }
+ 
+ _estack  = ORIGIN(RAM) + LENGTH(RAM);
+ _Min_Heap_Size = 0x200;  /* 512 Byte */
+ _Min_Stack_Size = 0x400; /* 1 KB */
+
+
+SECTIONS {
+ 
+.isr_vector :
+   {
+       . = ALIGN(4);
+       KEEP(*(.isr_vector))
+       . = ALIGN(4);   
+   } >FLASH
+   
+.text : {
+       . = ALIGN(4);
+       *(.text)
+       *(.text*)
+       . = ALIGN(4);
+       
+       _etext = .;
+  } >FLASH
+  
+  .rodata :{
+   . = ALIGN(4);
+  *(.rodata)
+  *(.rodata*)
+  . = ALIGN(4);
+  
+  }>FLASH
+  
+        _sidata = LOADADDR(.data);
+  
+  .data : {
+     . = ALIGN(4);
+     _sdata = .;
+     *(.data)
+     *(.data*)
+     . = ALIGN(4);
+     _edata = .;     
+  }>RAM AT> FLASH
+ 
+ .bss (NOLOAD) :  {
+ . = ALIGN(4);
+  _sbss = .;
+  *(.bss)
+  *(.bss*)
+    *(COMMON)
+  . = ALIGN(4);
+  _ebss = .;
+  }>RAM
+  
+  
+  
+  ._user_heap_stack (NOLOAD) :
+  {
+      . = ALIGN(8);
+      . = . + _Min_Heap_Size;
+      . = . + _Min_Stack_Size;
+      . = ALIGN(8);  
+  }>RAM
+}
+ 
