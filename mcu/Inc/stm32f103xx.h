@@ -128,26 +128,90 @@ typedef struct {
 
 #define RCC                       ((RCC_TypeDef_t *)(RCC_BASE_ADDR))
 
-/* RCC_APB2ENR Bit Definitions (RM0008 Section 7.3.7) */
-#define RCC_APB2ENR_AFIOEN_Pos    (0U)
-#define RCC_APB2ENR_AFIOEN_Msk    (0x1UL << RCC_APB2ENR_AFIOEN_Pos)
-#define RCC_APB2ENR_AFIOEN        RCC_APB2ENR_AFIOEN_Msk
+typedef struct {
+	_IO uint32_t ACR;         /*!< Flash access control register         Address  Offset = 0x000> */
+}FLASH_TypeDef_t;
+
+#define FLASH                     ((FLASH_TypeDef_t *)(FLASH_MEM_INTRFC_BASE_ADDR))
+
+#define FLASH_ACR_LATENCY_Pos     (0U)                                     // FLASH ACR register LATENCY Bit Position
+#define FLASH_ACR_LATENCY_Msk     (0x7UL << FLASH_ACR_LATENCY_Pos)         // FLASH ACR register LATENCY Bit Mask
+#define FLASH_ACR_LATENCY_2WS     (0x2UL << FLASH_ACR_LATENCY_Pos)         // FLASH ACR register 2 Wait States (48 < SYSCLK <= 72 MHz)
+
+#define FLASH_ACR_PRFTBE_Pos      (4U)                                     // FLASH ACR register PRFTBE Bit Position
+#define FLASH_ACR_PRFTBE_Msk      (0x1UL << FLASH_ACR_PRFTBE_Pos)          // FLASH ACR register PRFTBE Bit Mask
+#define FLASH_ACR_PRFTBE          FLASH_ACR_PRFTBE_Msk                     // FLASH ACR register Prefetch Buffer Enable Macro
+
+#define RCC_CR_HSEON_Pos          (16U)                                    // RCC CR register HSEON Bit Position
+#define RCC_CR_HSEON_Msk          (0x1UL << RCC_CR_HSEON_Pos)              // RCC CR register HSEON Bit Mask
+#define RCC_CR_HSEON              RCC_CR_HSEON_Msk                         // RCC CR register HSEON Macro
+
+#define RCC_CR_HSERDY_Pos         (17U)                                    // RCC CR register HSERDY Bit Position
+#define RCC_CR_HSERDY_Msk         (0x1UL << RCC_CR_HSERDY_Pos)             // RCC CR register HSERDY Bit Mask
+#define RCC_CR_HSERDY             RCC_CR_HSERDY_Msk                        // RCC CR register HSERDY Macro
+
+#define RCC_CR_PLLON_Pos          (24U)                                    // RCC CR register PLLON Bit Position
+#define RCC_CR_PLLON_Msk          (0x1UL << RCC_CR_PLLON_Pos)              // RCC CR register PLLON Bit Mask
+#define RCC_CR_PLLON              RCC_CR_PLLON_Msk                         // RCC CR register PLLON Macro
+
+#define RCC_CR_PLLRDY_Pos         (25U)                                    // RCC CR register PLLRDY Bit Position
+#define RCC_CR_PLLRDY_Msk         (0x1UL << RCC_CR_PLLRDY_Pos)             // RCC CR register PLLRDY Bit Mask
+#define RCC_CR_PLLRDY             RCC_CR_PLLRDY_Msk                        // RCC CR register PLLRDY Macro
+
+#define RCC_CFGR_SW_Pos           (0U)                                     // RCC CFGR register SW Bit Position
+#define RCC_CFGR_SW_Msk           (0x3UL << RCC_CFGR_SW_Pos)               // RCC CFGR register SW Bit Mask
+#define RCC_CFGR_SW_PLL           (0x2UL << RCC_CFGR_SW_Pos)               // RCC CFGR register SW PLL Selection
+
+#define RCC_CFGR_SWS_Pos          (2U)                                     // RCC CFGR register SWS Bit Position
+#define RCC_CFGR_SWS_Msk          (0x3UL << RCC_CFGR_SWS_Pos)              // RCC CFGR register SWS Bit Mask
+#define RCC_CFGR_SWS_PLL          (0x2UL << RCC_CFGR_SWS_Pos)              // RCC CFGR register SWS PLL Status
+
+#define RCC_CFGR_HPRE_Pos         (4U)                                     // RCC CFGR register HPRE Bit Position
+#define RCC_CFGR_HPRE_Msk         (0xFUL << RCC_CFGR_HPRE_Pos)             // RCC CFGR register HPRE Bit Mask
+
+#define RCC_CFGR_PPRE1_Pos        (8U)                                     // RCC CFGR register PPRE1 Bit Position
+#define RCC_CFGR_PPRE1_Msk        (0x7UL << RCC_CFGR_PPRE1_Pos)            // RCC CFGR register PPRE1 Bit Mask
+#define RCC_CFGR_PPRE1_DIV2       (0x4UL << RCC_CFGR_PPRE1_Pos)            // RCC CFGR register APB1 Prescaler /2 (36 MHz)
+
+#define RCC_CFGR_PPRE2_Pos        (11U)                                    // RCC CFGR register PPRE2 Bit Position
+#define RCC_CFGR_PPRE2_Msk        (0x7UL << RCC_CFGR_PPRE2_Pos)            // RCC CFGR register PPRE2 Bit Mask
+
+#define RCC_CFGR_ADCPRE_Pos       (14U)                                    // RCC CFGR register ADCPRE Bit Position
+#define RCC_CFGR_ADCPRE_Msk       (0x3UL << RCC_CFGR_ADCPRE_Pos)           // RCC CFGR register ADCPRE Bit Mask
+#define RCC_CFGR_ADCPRE_DIV6      (0x2UL << RCC_CFGR_ADCPRE_Pos)           // RCC CFGR register ADC Prescaler /6 (12 MHz)
+
+#define RCC_CFGR_PLLSRC_Pos       (16U)                                    // RCC CFGR register PLLSRC Bit Position
+#define RCC_CFGR_PLLSRC_Msk       (0x1UL << RCC_CFGR_PLLSRC_Pos)           // RCC CFGR register PLLSRC Bit Mask
+#define RCC_CFGR_PLLSRC_HSE       RCC_CFGR_PLLSRC_Msk                      // RCC CFGR register PLLSRC HSE Macro
+
+#define RCC_CFGR_PLLXTPRE_Pos     (17U)                                    // RCC CFGR register PLLXTPRE Bit Position
+#define RCC_CFGR_PLLXTPRE_Msk     (0x1UL << RCC_CFGR_PLLXTPRE_Pos)         // RCC CFGR register PLLXTPRE Bit Mask
+#define RCC_CFGR_PLLXTPRE         RCC_CFGR_PLLXTPRE_Msk                    // RCC CFGR register PLLXTPRE Macro
+
+#define RCC_CFGR_PLLMUL_Pos       (18U)                                    // RCC CFGR register PLLMUL Bit Position
+#define RCC_CFGR_PLLMUL_Msk       (0xFUL << RCC_CFGR_PLLMUL_Pos)           // RCC CFGR register PLLMUL Bit Mask
+#define RCC_CFGR_PLLMUL_9         (0x7UL << RCC_CFGR_PLLMUL_Pos)           // RCC CFGR register PLL Multiplier x9 (72 MHz)
+
+#define RCC_APB2ENR_AFIOEN_Pos    (0U)                                     // RCC APB2ENR register AFIOEN Bit Position
+#define RCC_APB2ENR_AFIOEN_Msk    (0x1UL << RCC_APB2ENR_AFIOEN_Pos)        // RCC APB2ENR register AFIOEN Bit Mask
+#define RCC_APB2ENR_AFIOEN        RCC_APB2ENR_AFIOEN_Msk                   // RCC APB2ENR register AFIOEN Macro
 
 #define RCC_APB2ENR_IOPAEN_Pos    (2U)
-#define RCC_APB2ENR_IOPAEN_Msk    (0x1UL << RCC_APB2ENR_IOPAEN_Pos)
-#define RCC_APB2ENR_IOPAEN        RCC_APB2ENR_IOPAEN_Msk
-
+#define RCC_APB2ENR_IOPAEN_Msk    (0x1UL << RCC_APB2ENR_IOPAEN_Pos)        // RCC APB2ENR register IOPAEN Bit Position
+#define RCC_APB2ENR_IOPAEN        RCC_APB2ENR_IOPAEN_Msk                   // RCC APB2ENR register IOPAEN Bit Mask
+                                                                           // RCC APB2ENR register IOPAEN Macro
 #define RCC_APB2ENR_IOPBEN_Pos    (3U)
-#define RCC_APB2ENR_IOPBEN_Msk    (0x1UL << RCC_APB2ENR_IOPBEN_Pos)
-#define RCC_APB2ENR_IOPBEN        RCC_APB2ENR_IOPBEN_Msk
-
+#define RCC_APB2ENR_IOPBEN_Msk    (0x1UL << RCC_APB2ENR_IOPBEN_Pos)        // RCC APB2ENR register IOPBEN Bit Position
+#define RCC_APB2ENR_IOPBEN        RCC_APB2ENR_IOPBEN_Msk                   // RCC APB2ENR register IOPBEN Bit Mask
+                                                                           // RCC APB2ENR register IOPBEN Macro
 #define RCC_APB2ENR_IOPCEN_Pos    (4U)
-#define RCC_APB2ENR_IOPCEN_Msk    (0x1UL << RCC_APB2ENR_IOPCEN_Pos)
-#define RCC_APB2ENR_IOPCEN        RCC_APB2ENR_IOPCEN_Msk
+#define RCC_APB2ENR_IOPCEN_Msk    (0x1UL << RCC_APB2ENR_IOPCEN_Pos)        // RCC APB2ENR register IOPCEN Bit Position
+#define RCC_APB2ENR_IOPCEN        RCC_APB2ENR_IOPCEN_Msk                   // RCC APB2ENR register IOPCEN Bit Mask
+                                                                           // RCC APB2ENR register IOPCEN Macro
 
-#define RCC_APB2ENR_IOPDEN_Pos    (5U)
-#define RCC_APB2ENR_IOPDEN_Msk    (0x1UL << RCC_APB2ENR_IOPDEN_Pos)
-#define RCC_APB2ENR_IOPDEN        RCC_APB2ENR_IOPDEN_Msk
+#define RCC_APB2ENR_IOPDEN_Pos    (5U)                                     // RCC APB2ENR register IOPDEN Bit Position
+#define RCC_APB2ENR_IOPDEN_Msk    (0x1UL << RCC_APB2ENR_IOPDEN_Pos)        // RCC APB2ENR register IOPDEN Bit Mask
+#define RCC_APB2ENR_IOPDEN        RCC_APB2ENR_IOPDEN_Msk                   // RCC APB2ENR register IOPDEN Macro
 
 
 #include "rcc.h"
